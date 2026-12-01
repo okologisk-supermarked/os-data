@@ -7,11 +7,10 @@
   "710": {
    "antal": 40,
    "dage": 2,
-   "kategori": "3852",
-   "kilde": "kategori",
+   "kilde": "alle",
    "lager": true,
    "navn": "Forside nr. 1",
-   "titel": "Black Week"
+   "titel": "Mest solgte i dag"
   },
   "711": {
    "antal": 15,
@@ -31,12 +30,12 @@
   },
   "713": {
    "antal": 50,
-   "dage": 6,
-   "kategori": "3803",
+   "dage": 90,
+   "kategori": "146",
    "kilde": "kategori",
    "lager": true,
    "navn": "Forside nr. 2",
-   "titel": "Vi presser fødevarepriserne"
+   "titel": "Stop madspild – nogle forærer vi væk"
   },
   "735": {
    "antal": 50,
@@ -174,7 +173,7 @@
    "tekst": "Vi presser fødevarepriserne"
   },
   "os": {
-   "aktiv": false,
+   "aktiv": true,
    "badge": "",
    "bg": "#008e2b",
    "id": "vi-presser-foedeva",
@@ -187,7 +186,7 @@
    "tekst": "Vi presser fødevarepriserne"
   },
   "os_kampagne": {
-   "aktiv": true,
+   "aktiv": false,
    "badge": "BLACK WEEK",
    "badge_bg": "#c9a227",
    "badge_fg": "#0e0e0e",
