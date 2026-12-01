@@ -6,11 +6,12 @@
  "os": {
   "710": {
    "antal": 40,
-   "dage": 2,
-   "kilde": "alle",
+   "dage": 90,
+   "kategori": "3853",
+   "kilde": "kategori",
    "lager": true,
    "navn": "Forside nr. 1",
-   "titel": "Mest solgte i dag"
+   "titel": "Månedens Spisekammer – fyld spisekammeret op"
   },
   "711": {
    "antal": 15,
