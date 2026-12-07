@@ -96,7 +96,8 @@ for i in items:
     a_before=p0.get('incVAT') if p0.get('isSpecialOffer') and p0.get('incVAT',0)>(a_price or 0) else 0
     fp=FEEDMAP.get(nr)   # feed-pris = den faktiske butikspris (korrekt for avance-varer)
     if fp and fp.get('price') is not None:
-        if fp.get('sale') is not None and 0<fp['sale']<fp['price']:
+        # sale_price med: også 0,00 (gratis stop madspild-varer) tæller som tilbudspris
+        if fp.get('sale') is not None and 0<=fp['sale']<fp['price']:
             price=fp['sale']; before=fp['price']
         else:
             price=fp['price']; before=0
