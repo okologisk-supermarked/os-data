@@ -57,6 +57,33 @@ for x in cp:
         catmap.setdefault(c['name'].strip(),DOM.sub('',c['url']))
         if str(c.get('id')) in PPN: PPNAVN.add(c['name'].strip()); PPU.add(re.sub(r'c\d+\.html$','c1.html',DOM.sub('',c['url'])))
 brandmap={}
+# Pris fra Google-feedet = den pris kunden faktisk ser i butikken. Avance-prissatte varer (unitPrice 0)
+# får ellers en for lav pris fra DanDomains API-incVAT; feedet har den rigtige pris, også tilbud (sale_price).
+# Feed-id == varenummer. Falder tilbage til API-prisen, hvis varen ikke er i feedet. (Johnny 07-12-2026)
+import urllib.request
+FEED={26:'https://www.okologisk-supermarked.dk/admin/modules/productfeed/google?feedChecksum=f38bbb64f2cd0e86567ab27ca94ac385&siteId=26',
+      27:'https://helsekost-ekspres.dk/admin/modules/productfeed/google?feedChecksum=8fe55b8220ec20065a7c499279006e75&siteId=27'}
+def _fnum(s):
+    try: return round(float(str(s).split()[0].replace(',','.')),2)
+    except Exception: return None
+def hent_feed(site):
+    m={}
+    try:
+        req=urllib.request.Request(FEED[site],headers={'User-Agent':'Mozilla/5.0'})
+        with urllib.request.urlopen(req,timeout=180) as r: xml=r.read().decode('utf-8','replace')
+    except Exception as e:
+        print('ADVARSEL: kunne ikke hente feed',site,'-',e,'- bruger API-pris'); return m
+    for mt in re.finditer(r'<item>(.*?)</item>',xml,re.S):
+        b=mt.group(1)
+        idm=re.search(r'<g:id><!\[CDATA\[(.*?)\]\]></g:id>',b) or re.search(r'<g:id>([^<]+)</g:id>',b)
+        if not idm: continue
+        def gv(tag):
+            mm=re.search(r'<g:'+tag+r'><!\[CDATA\[(.*?)\]\]>',b) or re.search(r'<g:'+tag+r'>([^<]+)</g:'+tag+'>',b)
+            return mm.group(1).strip() if mm else ''
+        m[idm.group(1).strip()]={'price':_fnum(gv('price')),'sale':_fnum(gv('sale_price'))}
+    return m
+FEEDMAP=hent_feed(SITE)
+print('feed',SITE,len(FEEDMAP),'varer')
 out=[];seen=set()
 for i in items:
     nr=(i.get('productNumber') or '').strip()
@@ -65,8 +92,16 @@ for i in items:
     seen.add(nr)
     pr=(i.get('prices') or {}).get('items') or [{}]
     p0=next((x for x in pr if str(x.get('b2BGroupId','0'))=='0' and x.get('amount',1)==1),pr[0])
-    price=p0.get('specialOfferIncVAT') if p0.get('isSpecialOffer') else p0.get('incVAT')
-    before=p0.get('incVAT') if p0.get('isSpecialOffer') and p0.get('incVAT',0)>(price or 0) else 0
+    a_price=p0.get('specialOfferIncVAT') if p0.get('isSpecialOffer') else p0.get('incVAT')
+    a_before=p0.get('incVAT') if p0.get('isSpecialOffer') and p0.get('incVAT',0)>(a_price or 0) else 0
+    fp=FEEDMAP.get(nr)   # feed-pris = den faktiske butikspris (korrekt for avance-varer)
+    if fp and fp.get('price') is not None:
+        if fp.get('sale') is not None and 0<fp['sale']<fp['price']:
+            price=fp['sale']; before=fp['price']
+        else:
+            price=fp['price']; before=0
+    else:
+        price=a_price; before=a_before
     if not price and price!=0: continue
     if SITE==27 and not price: continue
     m0=((i.get('manufacturers') or [{}])[0] or {}) if i.get('manufacturers') else {}
