@@ -16,9 +16,14 @@ var CSS=".os-pm{position:absolute;top:6px;left:6px;width:72px;height:72px;border
 ".os-pm.os-pm-big{width:130px;height:130px;top:12px;left:12px;border-width:3px}.os-pm-big .pa{font-size:19px;letter-spacing:.5px}.os-pm-big .pb{font-size:13px;margin:4px 0 3px}.os-pm-big .pc{font-size:15px}"+
 "@media (max-width:640px){.os-pm{width:58px;height:58px;top:4px;left:4px}.os-pm .pa{font-size:8.5px}.os-pm .pb{font-size:6.5px}.os-pm .pc{font-size:6.8px}"+
 ".os-pm.os-pm-big{width:96px;height:96px;top:8px;left:8px}.os-pm-big .pa{font-size:14px}.os-pm-big .pb{font-size:9.6px;margin:3px 0 2px}.os-pm-big .pc{font-size:11px}}"+
-".os-pm-box{display:flex;gap:10px;align-items:flex-start;border:1px solid #1e5b3a;background:#eef6f1;border-radius:6px;padding:9px 11px;margin:10px 0 12px;font-size:13px;line-height:1.5;color:#173f29}"+
-".os-pm-box .os-pm-ic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#1e5b3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}"+
-".os-pm-box strong{font-weight:700}.os-pm-box a{color:#173f29;text-decoration:underline}";
+".os-pm-box{display:flex;gap:12px;align-items:center;border:1px solid #1e5b3a;background:#eef6f1;border-radius:8px;padding:12px 14px;margin:10px 0 12px;font-family:Roboto,Helvetica,Arial,sans-serif;color:#173f29;box-shadow:0 1px 3px rgba(0,0,0,.06);box-sizing:border-box}"+
+".os-pm-box .os-pm-ic{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#1e5b3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}"+
+".os-pm-box .os-pm-txt{flex:1;min-width:0}"+
+".os-pm-box .os-pm-t{font-weight:700;font-size:15px;line-height:1.2;margin:0 0 2px;color:#173f29}"+
+".os-pm-box .os-pm-s{font-size:13px;line-height:1.4;color:#3a5a46;margin:0}"+
+".os-pm-box a.os-pm-cta{flex:0 0 auto;background:#1e5b3a;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:7px;white-space:nowrap;transition:background .15s}"+
+".os-pm-box a.os-pm-cta:hover{background:#174a2f;color:#fff}"+
+"@media (max-width:560px){.os-pm-box{flex-wrap:wrap}.os-pm-box .os-pm-txt{flex:1 1 auto}.os-pm-box a.os-pm-cta{flex:1 1 100%;width:100%;text-align:center}}";
 function badge(big){var d=document.createElement("div");d.className="os-pm"+(big?" os-pm-big":"");d.setAttribute("aria-label","Billigst i prismatch");
   d.innerHTML="<span class=\"pa\">BILLIGST</span><span class=\"pb\">I</span><span class=\"pc\">PRISMATCH</span>";return d;}
 function sat(box,big){if(!box||box.querySelector(".os-pm"))return;if(getComputedStyle(box).position==="static")box.style.position="relative";box.appendChild(badge(big));}
@@ -34,7 +39,7 @@ function scan(){
     sat(document.getElementById("Productinfo_Fancybox_Image_DIV"),true);
     var buy=pf.querySelector(".info .buy")||pf.querySelector(".buy");
     if(buy&&!document.querySelector(".os-pm-box")){var b=document.createElement("div");b.className="os-pm-box";
-      b.innerHTML="<div class=\"os-pm-ic\">&#10003;</div><div><strong>Billigst i prismatch</strong><br>Billigst blandt "+ANT+" danske webshops i dag. Vi tjekker priserne hver morgen og følger med, hvis andre sætter prisen ned. <a href=\""+KAT+"\">Se alle varer</a></div>";
+      b.innerHTML="<div class=\"os-pm-ic\">&#10003;</div><div class=\"os-pm-txt\"><p class=\"os-pm-t\">Billigst i prismatch</p><p class=\"os-pm-s\">Billigst blandt "+ANT+" danske webshops i dag. Vi tjekker priserne hver morgen og følger med, hvis andre sætter prisen ned.</p></div><a class=\"os-pm-cta\" href=\""+KAT+"\">Se alle varer &rarr;</a>";
       buy.parentNode.insertBefore(b,buy);}
   }
 }
