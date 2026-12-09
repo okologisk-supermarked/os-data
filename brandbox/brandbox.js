@@ -1,6 +1,7 @@
 /* Brand-boks på varesiden (Johnny 09-12-2026): erstatter det nøgne link
    "Du finder alle [Brand] produkter ved at trykke her" (p.brandProdsLink)
-   med en pæn boks i stil med prismatch-/spisekammer-boksene.
+   med en pæn boks i stil med prismatch-/spisekammer-boksene, placeret
+   OVER "Læg i indkøbsvogn"-knappen (Johnny 09-12-2026).
    Titel "Mere fra [Brand]", linje, og CTA "Se alle [Brand]-varer →".
    Indlæses af sog/sog.js. ØS og HE. */
 (function(){
@@ -19,9 +20,9 @@ var CSS=
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var obs=null,styled=false;
 function run(){
+  if(document.querySelector(".os-bb")){var pp=document.querySelector("p.brandProdsLink");if(pp&&pp.parentNode)pp.parentNode.removeChild(pp);return;}
   var p=document.querySelector("p.brandProdsLink");
-  if(!p){return;}
-  if(document.querySelector(".os-bb")){if(p.parentNode)p.parentNode.removeChild(p);return;}
+  if(!p)return;
   var a=p.querySelector("a");if(!a)return;
   var href=a.getAttribute("href")||"#";
   var m=(a.textContent||"").replace(/\s+/g," ").match(/alle\s+(.+?)\s+produkter/i);
@@ -32,7 +33,10 @@ function run(){
     '<div class="os-bb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.41 11.58 12.41 2.58A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg></div>'+
     '<div class="os-bb-txt"><p class="os-bb-t">Mere fra '+esc(brand)+'</p><p class="os-bb-s">Se hele '+esc(brand)+'-sortimentet samlet ét sted.</p></div>'+
     '<a class="os-bb-cta" href="'+esc(href)+'">Se alle '+esc(brand)+'-varer &rarr;</a>';
-  p.parentNode.replaceChild(box,p);
+  // placér OVER "Læg i indkøbsvogn": ØS = .buyHolder, HE = .buy
+  var anchor=document.querySelector(".buyHolder")||document.querySelector(".info .buy")||document.querySelector(".buy");
+  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(box,anchor);if(p.parentNode)p.parentNode.removeChild(p);}
+  else{p.parentNode.replaceChild(box,p);}
   if(obs){obs.disconnect();obs=null;}
 }
 function start(){run();if(!document.querySelector(".os-bb")){obs=new MutationObserver(function(){run();});obs.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){if(obs){obs.disconnect();obs=null;}},8000);}}
