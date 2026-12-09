@@ -17,9 +17,14 @@ var CSS=".os-sk{position:absolute;top:6px;left:6px;width:72px;height:72px;border
 ".os-sk.os-sk-big{width:130px;height:130px;top:12px;left:12px;border-width:3px}.os-sk-big .sa{font-size:15px;letter-spacing:1px}.os-sk-big .sb{font-size:19px;margin-top:5px}"+
 "@media (max-width:640px){.os-sk{width:58px;height:58px;top:4px;left:4px}.os-sk .sa{font-size:7px}.os-sk .sb{font-size:8.5px}"+
 ".os-sk.os-sk-big{width:96px;height:96px;top:8px;left:8px}.os-sk-big .sa{font-size:11px}.os-sk-big .sb{font-size:14px}}"+
-".os-sk-box{text-align:left;display:flex;gap:10px;align-items:flex-start;border:1px solid #2F4A33;background:#F5EFE3;border-radius:6px;padding:9px 11px;margin:10px 0 12px;font-size:13px;line-height:1.5;color:#24372A}"+
-".os-sk-box .os-sk-ic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#2F4A33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}"+
-".os-sk-box strong{font-weight:700}.os-sk-box a{color:#24372A;text-decoration:underline}";
+".os-sk-box{text-align:left;display:flex;gap:12px;align-items:center;border:1px solid #2F4A33;background:#F5EFE3;border-radius:8px;padding:12px 14px;margin:10px 0 12px;font-family:Roboto,Helvetica,Arial,sans-serif;color:#24372A;box-shadow:0 1px 3px rgba(0,0,0,.06);box-sizing:border-box}"+
+".os-sk-box .os-sk-ic{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#2F4A33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}"+
+".os-sk-box .os-sk-txt{flex:1;min-width:0}"+
+".os-sk-box .os-sk-t{font-weight:700;font-size:15px;line-height:1.2;margin:0 0 2px;color:#24372A}"+
+".os-sk-box .os-sk-s{font-size:13px;line-height:1.4;color:#4B5A4B;margin:0}"+
+".os-sk-box a.os-sk-cta{flex:0 0 auto;background:#2F4A33;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:7px;white-space:nowrap;transition:background .15s}"+
+".os-sk-box a.os-sk-cta:hover{background:#24372A;color:#fff}"+
+"@media (max-width:560px){.os-sk-box{flex-wrap:wrap}.os-sk-box .os-sk-txt{flex:1 1 auto}.os-sk-box a.os-sk-cta{flex:1 1 100%;width:100%;text-align:center}}";
 function badge(big){var d=document.createElement("div");d.className="os-sk"+(big?" os-sk-big":"");d.setAttribute("aria-label","Månedens Spisekammer");
   d.innerHTML="<span class=\"sa\">MÅNEDENS</span><span class=\"sb\">SPISE-</span><span class=\"sb\" style=\"margin-top:1px\">KAMMER</span>";return d;}
 function sat(box,big){if(!box||box.querySelector(".os-sk")||box.querySelector(".os-bw"))return;if(getComputedStyle(box).position==="static")box.style.position="relative";box.appendChild(badge(big));}
@@ -33,7 +38,7 @@ function scan(){
     sat(document.getElementById("Productinfo_Fancybox_Image_DIV"),true);
     var buy=pf.querySelector(".buyWrapper")||pf.querySelector(".info .buy")||pf.querySelector(".buy");
     if(buy&&!document.querySelector(".os-sk-box")){var b=document.createElement("div");b.className="os-sk-box";
-      b.innerHTML="<div class=\"os-sk-ic\">🥜</div><div><strong>Månedens Spisekammer</strong><br>Ekstra skarp pris i denne måned, så længe lager haves. <a href=\""+KAT+"\">Se alle månedens varer</a></div>";
+      b.innerHTML="<div class=\"os-sk-ic\">🥜</div><div class=\"os-sk-txt\"><p class=\"os-sk-t\">Månedens Spisekammer</p><p class=\"os-sk-s\">Ekstra skarp pris i denne måned, så længe lager haves.</p></div><a class=\"os-sk-cta\" href=\""+KAT+"\">Se alle månedens varer &rarr;</a>";
       buy.parentNode.insertBefore(b,buy);}
   }
 }
