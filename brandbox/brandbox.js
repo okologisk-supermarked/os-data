@@ -1,7 +1,8 @@
 /* Brand-boks på varesiden (Johnny 09-12-2026): erstatter det nøgne link
    "Du finder alle [Brand] produkter ved at trykke her" (p.brandProdsLink)
    med en pæn boks i stil med prismatch-/spisekammer-boksene, placeret
-   OVER "Læg i indkøbsvogn"-knappen. Shop-farver: ØS = creme/grøn (#F5EFE3/#2F4A33/#24372A,
+   UNDER "Læg i indkøbsvogn"-knappen (Johnny 10-12-2026: knappen må ikke gemmes af boksene).
+   Shop-farver: ØS = creme/grøn (#F5EFE3/#2F4A33/#24372A,
    som spisekammer-boksen), HE = grøn (#1e5b3a, som prismatch-boksen).
    Titel "Mere fra [Brand]", linje, og CTA "Se alle [Brand]-varer →".
    Indlæses af sog/sog.js. ØS og HE. */
@@ -42,8 +43,8 @@ function run(){
     '<div class="os-bb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.41 11.58 12.41 2.58A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg></div>'+
     '<div class="os-bb-txt"><p class="os-bb-t">Mere fra '+esc(brand)+'</p><p class="os-bb-s">Se hele '+esc(brand)+'-sortimentet samlet ét sted.</p></div>'+
     '<a class="os-bb-cta" href="'+esc(href)+'">Se alle '+esc(brand)+'-varer &rarr;</a>';
-  var anchor=document.querySelector(".buyHolder")||document.querySelector(".info .buy")||document.querySelector(".buy");
-  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(box,anchor);if(p.parentNode)p.parentNode.removeChild(p);}
+  var anchor=document.querySelector(".buyHolder")||document.querySelector(".buy")||document.querySelector(".info .buy");
+  if(anchor&&anchor.parentNode){var ref=anchor;while(ref.nextSibling&&ref.nextSibling.nodeType===1&&/\bos-(bb|sk-box|pm-box)\b/.test(ref.nextSibling.className||"")){ref=ref.nextSibling;}anchor.parentNode.insertBefore(box,ref.nextSibling);if(p.parentNode)p.parentNode.removeChild(p);}
   else{p.parentNode.replaceChild(box,p);}
   if(obs){obs.disconnect();obs=null;}
 }

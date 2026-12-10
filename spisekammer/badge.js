@@ -36,10 +36,10 @@ function scan(){
   var pf=document.querySelector("form.product-details-buy-form");
   if(pf&&har(nrOf(pf))){
     sat(document.getElementById("Productinfo_Fancybox_Image_DIV"),true);
-    var buy=pf.querySelector(".buyWrapper")||pf.querySelector(".info .buy")||pf.querySelector(".buy");
-    if(buy&&!document.querySelector(".os-sk-box")){var b=document.createElement("div");b.className="os-sk-box";
+    var host=document.querySelector(".buyHolder")||pf.querySelector(".buy")||pf.querySelector(".info .buy");   // boks UNDER købsknappen (Johnny 10-12-2026)
+    if(host&&!document.querySelector(".os-sk-box")){var b=document.createElement("div");b.className="os-sk-box";
       b.innerHTML="<div class=\"os-sk-ic\">🥜</div><div class=\"os-sk-txt\"><p class=\"os-sk-t\">Månedens Spisekammer</p><p class=\"os-sk-s\">Ekstra skarp pris i denne måned, så længe lager haves.</p></div><a class=\"os-sk-cta\" href=\""+KAT+"\">Se alle månedens varer &rarr;</a>";
-      buy.parentNode.insertBefore(b,buy);}
+      var ref=host;while(ref.nextSibling&&ref.nextSibling.nodeType===1&&/\bos-(bb|sk-box|pm-box)\b/.test(ref.nextSibling.className||"")){ref=ref.nextSibling;}host.parentNode.insertBefore(b,ref.nextSibling);}
   }
 }
 function start(){

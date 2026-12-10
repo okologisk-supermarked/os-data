@@ -37,10 +37,10 @@ function scan(){
   var pf=document.querySelector("form.product-details-buy-form");
   if(pf&&N[nrOf(pf)]){
     sat(document.getElementById("Productinfo_Fancybox_Image_DIV"),true);
-    var buy=pf.querySelector(".info .buy")||pf.querySelector(".buy");
-    if(buy&&!document.querySelector(".os-pm-box")){var b=document.createElement("div");b.className="os-pm-box";
+    var host=pf.querySelector(".buy")||document.querySelector(".buyHolder")||pf.querySelector(".info .buy");   // boks UNDER købsknappen (Johnny 10-12-2026)
+    if(host&&!document.querySelector(".os-pm-box")){var b=document.createElement("div");b.className="os-pm-box";
       b.innerHTML="<div class=\"os-pm-ic\">&#10003;</div><div class=\"os-pm-txt\"><p class=\"os-pm-t\">Billigst i prismatch</p><p class=\"os-pm-s\">Billigst blandt "+ANT+" danske webshops i dag. Vi tjekker priserne hver morgen og følger med, hvis andre sætter prisen ned.</p></div><a class=\"os-pm-cta\" href=\""+KAT+"\">Se alle varer &rarr;</a>";
-      buy.parentNode.insertBefore(b,buy);}
+      var ref=host;while(ref.nextSibling&&ref.nextSibling.nodeType===1&&/\bos-(bb|sk-box|pm-box)\b/.test(ref.nextSibling.className||"")){ref=ref.nextSibling;}host.parentNode.insertBefore(b,ref.nextSibling);}
   }
 }
 function start(){
