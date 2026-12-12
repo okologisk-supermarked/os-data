@@ -1,4 +1,7 @@
 {
+ "populaere": [],
+ "skjul": [],
+ "skjul_sog": [],
  "synonymer": {
   "adenosyl": [
    "b12"
@@ -432,8 +435,5 @@
   "salt": [
    "B-2498"
   ]
- },
- "skjul": [],
- "populaere": [],
- "skjul_sog": []
+ }
 }
