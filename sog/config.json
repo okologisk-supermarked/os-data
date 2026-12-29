@@ -1,5 +1,8 @@
 {
  "synonymer": {
+  "abakado": [
+   "avocado"
+  ],
   "adenosyl": [
    "b12"
   ],
@@ -8,6 +11,9 @@
   ],
   "anicialinser": [
    "linser"
+  ],
+  "appelsinskræl": [
+   "appelsinskal"
   ],
   "arioniajuice": [
    "aronia"
@@ -69,8 +75,14 @@
   "cacao": [
    "kakao"
   ],
+  "cacaomælk": [
+   "cacao"
+  ],
   "cannellini": [
    "hvide"
+  ],
+  "castorolie": [
+   "castor"
   ],
   "cellalter": [
    "cellesalt"
@@ -124,6 +136,9 @@
   "essentiel": [
    "æterisk"
   ],
+  "fatih": [
+   "faith"
+  ],
   "fiber": [
    "psyllium"
   ],
@@ -132,6 +147,9 @@
   ],
   "fodscrub": [
    "scrub"
+  ],
+  "fuldkornsbygmel": [
+   "bygmel"
   ],
   "glrris": [
    "ris"
@@ -165,6 +183,9 @@
   ],
   "kandiserede": [
    "kandiseret"
+  ],
+  "kanelstænger": [
+   "kanel"
   ],
   "karklud": [
    "cloth"
@@ -227,6 +248,9 @@
   "mandelmælk": [
    "mandeldrik"
   ],
+  "mannagryn": [
+   "durummel"
+  ],
   "mct8": [
    "mct"
   ],
@@ -281,6 +305,9 @@
   "peanutpulver": [
    "jordnøddemel"
   ],
+  "peberkorn": [
+   "peber"
+  ],
   "peppermynte": [
    "pebermynte"
   ],
@@ -321,6 +348,9 @@
   "shampoo": [
    "shampo"
   ],
+  "skinfood": [
+   "skin"
+  ],
   "skårede": [
    "skårne"
   ],
@@ -329,6 +359,9 @@
   ],
   "smeltechokolade": [
    "chokolade"
+  ],
+  "snackbar": [
+   "bar"
   ],
   "sojahak": [
    "fars"
@@ -362,6 +395,9 @@
   ],
   "speltpasta": [
    "spelt"
+  ],
+  "spirebeholder": [
+   "spirebakke"
   ],
   "spirefrø": [
    "spirebakke"
@@ -399,6 +435,9 @@
   "vaniliepulver": [
    "vanilje"
   ],
+  "varmpude": [
+   "kirsepude"
+  ],
   "vegansk": [
    "vegan"
   ],
@@ -413,6 +452,9 @@
   ],
   "waterkefir": [
    "vandkefir"
+  ],
+  "æblesødet": [
+   "sødet"
   ],
   "æteriskolie": [
    "æterisk"
